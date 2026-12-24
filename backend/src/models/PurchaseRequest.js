@@ -52,7 +52,7 @@ const purchaseRequestSchema = new mongoose.Schema({
   ],
 
   // Duplicate prevention
-  requestKey: { type: String, unique: true, sparse: true }, // UUID for preventing duplicate submissions
+  requestKey: { type: String, unique: true, sparse: true, index: true }, // UUID for preventing duplicate submissions
 
   // Server timestamps
   createdAt: { type: Date, default: Date.now },
@@ -63,6 +63,5 @@ const purchaseRequestSchema = new mongoose.Schema({
 purchaseRequestSchema.index({ customerId: 1, createdAt: -1 });
 purchaseRequestSchema.index({ sellerId: 1, createdAt: -1 });
 purchaseRequestSchema.index({ listingId: 1, status: 1 });
-purchaseRequestSchema.index({ requestKey: 1 }, { unique: true, sparse: true });
 
 module.exports = mongoose.model('PurchaseRequest', purchaseRequestSchema);

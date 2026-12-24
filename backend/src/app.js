@@ -58,6 +58,7 @@ app.use(cors({
   origin: corsOrigins,
   credentials: true,
 }));
+app.set('trust proxy', 1);  // Trust proxy for X-Forwarded-For header (rate limiting)
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
