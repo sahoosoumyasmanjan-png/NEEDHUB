@@ -183,7 +183,7 @@ function DashboardContent({ role, selectedPage, onNavigate }) {
               const [bookingResponse, quotationResponse, purchaseResponse] = await Promise.all([
                 api.get('/bookings/my'), 
                 api.get('/quotations/my'), 
-                api.get('/api/purchase-requests/my').catch(() => ({ data: { data: [] } }))
+                api.get('/purchase-requests/my').catch(() => ({ data: { data: [] } }))
               ]);
               setBookings(bookingResponse.data.data); 
               setQuotations(quotationResponse.data.data); 
@@ -226,7 +226,7 @@ function DashboardContent({ role, selectedPage, onNavigate }) {
           api.get('/bookings/my')
             .then(({ data }) => setBookings(data.data))
             .catch((error) => toast.error(error.response?.data?.message || 'Booking updates could not be refreshed'));
-          api.get('/api/purchase-requests/my')
+          api.get('/purchase-requests/my')
             .then(({ data }) => setPurchaseRequests(data.data || []))
             .catch(() => {}); // Silently fail if purchase requests not available
         };
@@ -335,7 +335,7 @@ function DashboardContent({ role, selectedPage, onNavigate }) {
 
       const updatePurchaseRequest = async (requestId, status) => {
         try {
-          const { data } = await api.patch(`/api/purchase-requests/${requestId}/status`, { status });
+          const { data } = await api.patch(`/purchase-requests/${requestId}/status`, { status });
           setPurchaseRequests((items) => items.map((item) => item._id === requestId ? {
             ...item,
             status: data.data.status,
@@ -347,7 +347,7 @@ function DashboardContent({ role, selectedPage, onNavigate }) {
 
       const cancelPurchaseRequest = async (id, reason) => {
         try {
-          const { data } = await api.patch(`/api/purchase-requests/${id}/cancel`, { reason });
+          const { data } = await api.patch(`/purchase-requests/${id}/cancel`, { reason });
           setPurchaseRequests((items) => items.map((item) => item._id === id ? {
             ...item,
             status: data.data.status,
