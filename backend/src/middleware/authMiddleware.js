@@ -2,8 +2,20 @@ const jwt = require('jsonwebtoken');
 const User = require('../models/User');
 
 module.exports = async function auth(req, res, next) {
-  const token = req.cookies?.token;
-  if (!token) return res.status(401).json({ success: false, message: 'Authentication required' });
+  // Try to get token from cookies first (for same-domain requests)
+  let token = req.cookies?.token;
+  
+  // If no cookie token, try Authorization header (for cross-domain requests)
+  if (!token) {
+    const authHeader = req.headers.authorization;
+    if (authHeader && authHeader.startsWith('Bearer ')) {
+      token = authHeader.slice(7); // Remove 'Bearer ' prefix
+    }
+  }
+  
+  if (!token) {
+    return res.status(401).json({ success: false, message: 'Authentication required' });
+  }
 
   let decoded;
   try {

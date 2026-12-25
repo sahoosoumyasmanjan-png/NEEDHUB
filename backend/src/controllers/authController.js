@@ -65,7 +65,7 @@ exports.register = async (req, res) => {
   }
   const token = generateToken(user);
   setAuthCookie(res, token);
-  return success(res, { user: authResponse(user) }, 'Account created', 201);
+  return success(res, { token, user: authResponse(user) }, 'Account created', 201);
 };
 
 exports.registerProvider = async (req, res) => {
@@ -100,7 +100,7 @@ exports.registerProvider = async (req, res) => {
   });
   const token = generateToken(user);
   setAuthCookie(res, token);
-  return success(res, { user: authResponse(user), provider }, 'Provider registration submitted for verification', 201);
+  return success(res, { token, user: authResponse(user), provider }, 'Provider registration submitted for verification', 201);
 };
 
 exports.login = async (req, res) => {
@@ -127,7 +127,7 @@ exports.login = async (req, res) => {
   if (user.role === 'customer') await customerProfile(user);
   const token = generateToken(user);
   setAuthCookie(res, token);
-  return success(res, { user: authResponse(user) }, 'Login successful');
+  return success(res, { token, user: authResponse(user) }, 'Login successful');
 };
 
 exports.oauth = async (req, res) => {
@@ -203,7 +203,7 @@ exports.oauth = async (req, res) => {
   await customerProfile(user, { profilePhoto: identity.photo || user.profileImage });
   const token = generateToken(user);
   setAuthCookie(res, token);
-  return success(res, { user: authResponse(user) }, 'Signed in with social account');
+  return success(res, { token, user: authResponse(user) }, 'Signed in with social account');
 };
 
 exports.me = async (req, res) => {
