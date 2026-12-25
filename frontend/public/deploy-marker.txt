@@ -1,0 +1,2 @@
+DEPLOY_TIMESTAMP: 2026-12-25T22:15:00Z
+This file helps verify if Vercel has redeployed after the latest push.
