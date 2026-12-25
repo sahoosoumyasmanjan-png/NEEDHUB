@@ -3,6 +3,7 @@ const cors = require('cors');
 const helmet = require('helmet');
 const cookieParser = require('cookie-parser');
 const rateLimit = require('express-rate-limit');
+// Force redeploy - admin login fix
 const mongoose = require('mongoose');
 
 const authRoutes = require('./routes/authRoutes');
