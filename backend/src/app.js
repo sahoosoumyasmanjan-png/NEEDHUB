@@ -67,11 +67,15 @@ app.use('/api/', rateLimit({ windowMs: 15 * 60 * 1000, limit: 300, standardHeade
 
 app.get('/api/health', (req, res) => {
   const connected = mongoose.connection.readyState === 1;
+  const dbName = mongoose.connection.name || 'unknown';
+  const dbUri = mongoose.connection.getClient()?.topology?.s?.options?.authSource || 'unknown';
+  
   return res.status(connected ? 200 : 503).json({
     success: connected,
     status: connected ? 'ok' : 'degraded',
     database: connected ? 'connected' : 'disconnected',
     message: 'NEEDHUB API is running',
+    dbName: dbName,
   });
 });
 app.use('/api/auth', authRoutes);
