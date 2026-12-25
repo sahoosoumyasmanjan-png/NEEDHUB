@@ -3,6 +3,7 @@ const http = require('http');
 const app = require('./src/app');
 const connectDB = require('./src/config/db');
 const initializeSocket = require('./src/socket');
+const ensureAdminExists = require('./src/migrations/ensure-admin');
 
 const port = process.env.PORT || 5000;
 
@@ -16,7 +17,10 @@ if (!rzKeyId || rzKeyId.includes('REPLACE') || !rzSecret || rzSecret.includes('R
 }
 
 connectDB()
-  .then(() => {
+  .then(async () => {
+    // Ensure admin user exists
+    await ensureAdminExists();
+    
     const server = http.createServer(app);
     initializeSocket(server, app);
     server.listen(port, () => console.log(`NEEDHUB server running on port ${port}`));
